@@ -585,5 +585,305 @@ window.SEAN_CATALOG = [
     links: [
       { label: "View AID source", href: "https://github.com/clawSean/active-initiative-docs", primary: true }
     ]
+  },
+  {
+    id: "think-tank",
+    index: "011",
+    name: "Think Tank",
+    kind: "skill",
+    kindLabel: "Advisory skill",
+    status: "Beta",
+    statusTone: "beta",
+    authorship: "Original build",
+    availability: "Public source",
+    featured: false,
+    visual: "panel",
+    tone: "blue",
+    lead: "A real advisory panel for hard decisions—separate contexts, distinct reasoning jobs, and a claim ledger instead of a vote.",
+    teaser: "Convene context-separated panelists on a hard call, verify the load-bearing claims, and get the smallest decision-relevant answer.",
+    summary: "Think Tank freezes a neutral decision packet, dispatches up to three context-separated panelists with genuinely different method charters, verifies load-bearing claims against primary sources, and synthesizes one compact recommendation.",
+    why: "Asking one model to argue with itself in costumes produces repetition and false confidence. Think Tank separates the contexts, withholds the parent's preferred answer, and reconciles claims instead of counting votes.",
+    story: {
+      promise: "When a decision is actually hard, get several honest first passes that never saw each other's work—or your own favorite answer.",
+      problem: "Running one model through several named personas often produces repetition, specification inflation, and false confidence. The panel agrees with the framing it was handed, and the loudest idea wins.",
+      shift: "Think Tank makes the panel structural. The active chat frames a neutral packet without its preferred answer, each seat gets a distinct reasoning job in a separate context, and synthesis works from a claim ledger with verification rather than a show of hands.",
+      scenario: {
+        label: "Watch a decision get pressure-tested",
+        title: "Blind first passes. Then the ledger.",
+        intro: "A hard architecture or product call arrives with real tradeoffs and incomplete evidence.",
+        steps: [
+          { label: "01 / Freeze", title: "A neutral packet is frozen", body: "Question, goal, options, constraints, unknowns, and success criteria are captured without the parent's preferred answer." },
+          { label: "02 / Dispatch", title: "Seats work blind", body: "Up to three panelists with complementary method charters inspect the evidence in separate contexts, with no peer output." },
+          { label: "03 / Reconcile", title: "Claims get checked, not counted", body: "Load-bearing claims are verified against primary sources, pivotal conflicts get a targeted challenge, and one compact answer comes back." }
+        ]
+      },
+      capabilities: [
+        { title: "Context-separated panelists", body: "Each seat starts from the neutral packet plus its own private charter. Same-model seats are labeled honestly as context-separated, never as independent experts." },
+        { title: "Claim ledger synthesis", body: "Recommendations are reconciled claim by claim, with selective challenge only where a conflict is pivotal and resolvable." },
+        { title: "Report-or-error delivery", body: "A deterministic deadline guard is armed before dispatch, so a panel returns a report or an explicit failure—never silence." }
+      ],
+      proof: [
+        { value: "3", label: "seats, maximum", detail: "Up to three complementary method charters; a seat is omitted when it has no distinct question to answer." },
+        { value: "0", label: "votes counted", detail: "Synthesis runs on a claim ledger and primary-source verification instead of majority agreement." },
+        { value: "Public", label: "explicit beta", detail: "The skill, panel architecture, tested report guard, and decision-record template ship in the source." }
+      ],
+      possibilities: [
+        "Pressure-test an architecture, plan, or upstream contribution before committing real effort to it.",
+        "Get a restrained second opinion on research or strategy without one confident answer steamrolling the evidence.",
+        "Leave a compact decision record explaining what was decided, why, and what would reverse it."
+      ],
+      audience: "Anyone using an agent for decisions where being confidently wrong is expensive.",
+      boundary: "It is an explicit beta and strictly advisory. Separate contexts can improve evidence framing and restraint, but they do not guarantee useful diversity or a better recommendation—and the panel never authorizes implementation or external action.",
+      close: "Use it when the question deserves more than one take and less than a committee."
+    },
+    tags: ["Decisions", "Review", "Multi-agent"],
+    reviewed: "Dec 2026",
+    links: [
+      { label: "View source", href: "https://github.com/clawSean/think-tank", primary: true }
+    ]
+  },
+  {
+    id: "claude-foreman",
+    index: "012",
+    name: "Claude Foreman",
+    kind: "skill",
+    kindLabel: "Delegation skill",
+    status: "Maintained",
+    statusTone: "maintained",
+    authorship: "Original build",
+    availability: "Public source",
+    featured: false,
+    visual: "foreman",
+    tone: "gold",
+    lead: "Hand a bounded slice of work to Claude while the main agent keeps the conversation, the context, and the final say.",
+    teaser: "Dispatch planning, review, and implementation packets to Claude with permission profiles, cost logging, and a diff to review afterward.",
+    summary: "Claude Foreman is a dispatch harness around Claude CLI. The orchestrating agent decides what to delegate, picks a permission profile, and reviews the returned work before anything is reported or merged.",
+    why: "Delegation fails when it is improvised: unclear permissions, no cost record, and results nobody reviewed. Foreman makes the handoff repeatable and keeps ownership where the user's intent lives.",
+    story: {
+      promise: "Keep one responsive agent in the chat while heavier planning, review, or editing runs off to the side—and comes back as something you can inspect.",
+      problem: "A big review or broad edit can swallow the main agent's context and attention. Handing it off ad hoc is worse: permissions get guessed, costs go unrecorded, and the result lands without a second look.",
+      shift: "Foreman turns delegation into a packet. The orchestrator scopes the job and selects a permission profile, Claude executes it in a separate context, and the orchestrator reviews the summary and diff before reporting back.",
+      scenario: {
+        label: "Follow one packet",
+        title: "Delegate the slice. Keep the job.",
+        intro: "A large diff needs a careful second-opinion review while the conversation keeps moving.",
+        steps: [
+          { label: "01 / Scope", title: "The orchestrator writes the packet", body: "It chooses the target directory, the task, and the narrowest profile that fits—read-only planning, review, or implementation." },
+          { label: "02 / Run", title: "Claude works off to the side", body: "Compact progress lines reach the parent while the raw event stream is saved to disk for audit instead of being dumped into chat." },
+          { label: "03 / Review", title: "The result comes back for inspection", body: "Cost and turn metadata, a final summary, and a git diff return to the orchestrator, which reviews before anything moves forward." }
+        ]
+      },
+      capabilities: [
+        { title: "Permission profiles", body: "Plan, review, implement, and broader modes set what a run may touch, so access is a deliberate choice rather than a default." },
+        { title: "Budget and audit trail", body: "Budget guardrails, structured cost logging, and saved event streams make every dispatch accountable after the fact." },
+        { title: "Git-safe review flow", body: "Write runs are reviewed as a diff before being merged or copied forward; the orchestrator owns the final summary." }
+      ],
+      proof: [
+        { value: "Scoped", label: "permission profiles", detail: "Read-only planning and review, implementation, and broader modes are explicit choices per dispatch." },
+        { value: "Logged", label: "cost and turns", detail: "Each run records its model, cost, and turn metadata, with the raw stream saved for audit." },
+        { value: "Public", label: "canonical source", detail: "The standalone repository is canonical; SkillReef carries a mirrored distribution copy." }
+      ],
+      possibilities: [
+        "Get a second-opinion architecture or code review without derailing the main conversation.",
+        "Run a large edit or broad codebase inspection that would otherwise chew through the main context.",
+        "Use the lighter consult lane for quick evidence-first questions, and a full packet when the work deserves it."
+      ],
+      audience: "Operators who want Claude's separate context and editing strengths without handing over the conversation.",
+      boundary: "It is a dispatch harness, not a replacement model route. It needs a working Claude CLI and account, the broadest modes belong only on trusted targets, and delegated work still needs review.",
+      close: "The orchestrator stays in charge. Claude does the shift."
+    },
+    tags: ["Delegation", "Code review", "Claude"],
+    reviewed: "Dec 2026",
+    links: [
+      { label: "View source", href: "https://github.com/clawSean/claude-foreman", primary: true }
+    ]
+  },
+  {
+    id: "mcp-playbook",
+    index: "013",
+    name: "OpenClaw MCP Playbook",
+    kind: "guide",
+    kindLabel: "Setup guide + skills",
+    status: "Pilot",
+    statusTone: "beta",
+    authorship: "Original guide",
+    availability: "Public source",
+    featured: false,
+    visual: "relay",
+    tone: "teal",
+    lead: "Let the AI app you already use consult a shared OpenClaw agent—without handing it an admin token or opening a Gateway port.",
+    teaser: "A reviewed setup guide for connecting Codex, ChatGPT, Claude Desktop, Grok Bot, or Cursor to an OpenClaw agent through the official MCP Relay.",
+    summary: "The OpenClaw MCP Playbook is a setup guide and instruction kit for the bundled MCP Relay. It covers enabling the relay once, pairing five client apps, proving a real round trip, and installing portable consultation instructions.",
+    why: "A green connection badge is not the same as a working, safe integration. The playbook separates what was independently observed from what was only user-reported, and puts the security boundary before the convenience.",
+    story: {
+      promise: "Ask your agent from the app you are already in. Its memory, context, and tools answer—and your app never holds the keys.",
+      problem: "Connecting an outside AI app to a personal or team agent usually means improvising: admin tokens pasted into clients, ports exposed, and a connected badge nobody tested end to end.",
+      shift: "The playbook uses the official relay and single-use pairing codes from the agent's own Gateway. Each client has a recipe, each claim has an evidence level, and verification means a real round trip.",
+      scenario: {
+        label: "Pair once, then just ask",
+        title: "A code from the agent. A question from your app.",
+        intro: "A teammate wants their everyday AI app to reach an agent that already knows the project.",
+        steps: [
+          { label: "01 / Enable", title: "The operator enables the relay once", body: "The Gateway owner turns on the bundled MCP Relay. No tunnel, VPN, or extra bridge is needed for the owner-authorized pairing route." },
+          { label: "02 / Pair", title: "A teammate connects their app", body: "A single-use pairing code that expires in ten minutes links the app to that specific agent—and only that agent." },
+          { label: "03 / Prove", title: "Both sides verify a real round trip", body: "A question goes out, the remote agent uses its own memory and tools, and a real answer returns before anyone calls it working." }
+        ]
+      },
+      capabilities: [
+        { title: "Five client recipes", body: "Step-by-step connection paths for Codex, ChatGPT, Claude Desktop, Grok Bot, and Cursor." },
+        { title: "Evidence-graded verification", body: "An evidence matrix distinguishes independently observed behavior from user-reported success, client by client." },
+        { title: "Portable consultation skills", body: "A generic consultation skill and a customizable company template define scope, sharing boundaries, and action policy." }
+      ],
+      proof: [
+        { value: "5", label: "client apps covered", detail: "Codex, ChatGPT, Claude Desktop, Grok Bot, and Cursor each have a recipe." },
+        { value: "10 min", label: "pairing-code lifetime", detail: "Codes are single-use and issued by the agent's own Gateway." },
+        { value: "v0.1.0", label: "public release", detail: "Released December 2026 with the guide, consultation skills, and evidence matrix." }
+      ],
+      possibilities: [
+        "Consult a personal agent's memory from a coding app without re-explaining the project.",
+        "Give teammates a governed way to ask a shared company agent for context or authorized work.",
+        "Offboard cleanly by revoking one grant instead of rotating everything."
+      ],
+      audience: "Operators and teammates who want an existing AI app to reach an OpenClaw agent safely.",
+      boundary: "It is a guide, not a server or a new bridge, and the remote agent's turn adds latency—no speed benchmark is claimed. Only some clients have complete independent test evidence, Claude currently relies on a manual OAuth-client workaround, and sharing an agent is appropriate only when its visibility and action permissions are acceptable.",
+      close: "Connect the app you like to the agent that knows things—and know exactly what was proven."
+    },
+    tags: ["MCP", "Setup", "Interoperability"],
+    reviewed: "Dec 2026",
+    guide: {
+      mode: "inline",
+      label: "Operator note",
+      title: "Prove the round trip before you trust the badge.",
+      steps: [
+        "Enable the relay on the agent's own Gateway and issue a single-use pairing code.",
+        "Connect one client and ask a question only the remote agent could answer.",
+        "Read the security boundary before connecting company data, and revoke grants you no longer need."
+      ]
+    },
+    links: [
+      { label: "Open the playbook", href: "https://github.com/clawSean/openclaw-mcp-playbook", primary: true }
+    ]
+  },
+  {
+    id: "clawpilot",
+    index: "014",
+    name: "ClawPilot",
+    kind: "skill",
+    kindLabel: "Voice working mode",
+    status: "In progress",
+    statusTone: "beta",
+    authorship: "Original build",
+    availability: "Public source",
+    featured: false,
+    visual: "pilot",
+    tone: "green",
+    lead: "An ear-first working mode for when you are driving, walking, or skating and cannot look at a screen.",
+    teaser: "Keep work moving by voice: complete spoken replies, at most three choices, and no asking you to look at the screen while you are moving.",
+    summary: "ClawPilot is a request-only, low-attention mode for OpenClaw. It changes how the agent presents and paces work—leading with status, advancing reversible steps, and asking only when a real decision blocks progress—without changing what it is permitted to do.",
+    why: "Chat-shaped replies fail the moment you cannot look down. Buttons, links, and long lists become hazards; ClawPilot makes the spoken reply complete on its own.",
+    story: {
+      promise: "Say “Start ClawPilot” and keep working by ear—no menus, no tap-here, no reading at a red light.",
+      problem: "Agents assume eyes and thumbs. Replies arrive as walls of text, decisions hide behind buttons, and speech-to-text turns a name or number into something that looks plausible and is wrong.",
+      shift: "ClawPilot switches presentation and initiative, not permissions. It picks the safer attention profile when unsure, keeps spoken and visible replies aligned, and repairs likely transcript errors without silently changing consequential targets.",
+      scenario: {
+        label: "Work a task with your hands busy",
+        title: "Status first. One decision at a time.",
+        intro: "You are moving, a task is in flight, and looking at the phone is not an option.",
+        steps: [
+          { label: "01 / Start", title: "You ask for it explicitly", body: "The mode begins only on a clear request. An audio message alone never activates it." },
+          { label: "02 / Move", title: "Reversible work keeps advancing", body: "The agent leads with status, does what it safely can, verifies the result, and speaks a reply that stands on its own." },
+          { label: "03 / Decide", title: "A blocking choice is spoken simply", body: "At most three options with one recommendation, answerable with a short phrase like “go,” “hold,” or “option two.”" }
+        ]
+      },
+      capabilities: [
+        { title: "Two attention profiles", body: "Eyes-free for driving and hands-free moments; tap-safe only when you say a quick glance is fine." },
+        { title: "Speech-safe replies", body: "Identifiers, numbers, and URLs are rendered for the ear, with spoken and visible text kept in agreement." },
+        { title: "Consequence-aware transcript repair", body: "Likely dictation errors are corrected, but a consequential target is confirmed rather than guessed." }
+      ],
+      proof: [
+        { value: "2", label: "attention profiles", detail: "Eyes-free whenever safety is unclear; tap-safe only on your say-so." },
+        { value: "3", label: "spoken choices, maximum", detail: "Every blocking decision comes with a recommendation and accepts a short spoken answer." },
+        { value: "0", label: "permissions changed", detail: "The mode changes presentation and initiative only; existing approvals still apply." }
+      ],
+      possibilities: [
+        "Clear small tasks during a commute without touching the phone.",
+        "Hand off an errand list while shopping and hear only what needs a decision.",
+        "Keep a build or research task moving on a walk, then pick up the written trail later."
+      ],
+      audience: "Anyone who talks to their agent while moving.",
+      boundary: "It is usable now and still in active development. It must be requested explicitly, depends on the platform's own speech delivery, and does not make any activity safe—it only stops the agent from asking for your eyes.",
+      close: "The work continues. Your eyes stay where they belong."
+    },
+    tags: ["Voice", "Hands-free", "Low attention"],
+    reviewed: "Dec 2026",
+    links: [
+      { label: "View source", href: "https://github.com/clawSean/clawpilot", primary: true }
+    ]
+  },
+  {
+    id: "gateway-watchdog",
+    index: "015",
+    name: "Gateway Watchdog",
+    kind: "system",
+    kindLabel: "Safety controller",
+    status: "Maintained",
+    statusTone: "maintained",
+    authorship: "Original build",
+    availability: "Public source",
+    featured: false,
+    visual: "watchdog",
+    tone: "crimson",
+    lead: "A deterministic safety net that reverts a bad Gateway change before it strands the agent.",
+    teaser: "Snapshot, apply, restart, and health-check a Gateway change—then restore the last good config automatically if it does not come back healthy.",
+    summary: "Gateway Watchdog wraps a risky change in a controlled sequence: validate, snapshot, apply, re-validate, restart, and probe health. If the Gateway is not healthy within the timeout, it restores the snapshot and restarts again, with no model in the loop.",
+    why: "Applying a config or plugin change and restarting is the one moment a mistake can take the agent offline—including the chat you would use to fix it. The rollback decision should be boring, fast, and impossible to argue with.",
+    story: {
+      promise: "Change the Gateway while you are away from the computer, knowing a failed restart rolls itself back.",
+      problem: "A bad config or plugin change can take the Gateway down at restart. If that happens remotely, the messaging lifeline to the agent goes with it, and nobody can repair it from a phone.",
+      shift: "The watchdog lives outside the Gateway as a separate process. A plain health probe—never a model—decides keep or revert, and a restart only counts when a new process answers healthy.",
+      scenario: {
+        label: "One risky change, start to finish",
+        title: "Healthy stays. Anything else rolls back.",
+        intro: "A plugin install and config patch need a restart, and nobody is sitting at the machine.",
+        steps: [
+          { label: "01 / Guard", title: "Validate and snapshot first", body: "The config must be valid and the Gateway healthy before the change. The current config is backed up." },
+          { label: "02 / Apply", title: "Apply, re-validate, restart", body: "The change runs, the config is validated again, and the restart happens only on a valid config." },
+          { label: "03 / Decide", title: "Probe health, then keep or revert", body: "Consecutive healthy probes from a new process keep the change. Otherwise the snapshot is restored and the Gateway restarted." }
+        ]
+      },
+      capabilities: [
+        { title: "Lives outside the Gateway", body: "A separate OS process, so a crashing Gateway cannot take its own safety net down with it." },
+        { title: "Deterministic rollback trigger", body: "A health probe decides, with a timeout and a required number of consecutive healthy checks. No model judgment sits in that path." },
+        { title: "Dry run and durable receipts", body: "Preview the plan without applying anything, and get a status record on disk even if every notification fails." }
+      ],
+      proof: [
+        { value: "0", label: "models in the trigger", detail: "Keep-or-revert is decided by a health probe, by design." },
+        { value: "4", label: "explicit outcomes", detail: "Kept, reverted and recovered, revert failed, or aborted before apply—each with its own exit code." },
+        { value: "Public", label: "implementation", detail: "The controller script and its vision, status, and log documents ship in the source." }
+      ],
+      possibilities: [
+        "Roll out a plugin or config change remotely without risking the chat you would use to fix it.",
+        "Pair it with uptime monitoring so an outage is both noticed and, where possible, undone.",
+        "Make safe-apply the normal path for any change that needs a restart."
+      ],
+      audience: "Anyone who restarts a long-running agent Gateway they cannot always sit in front of.",
+      boundary: "It must run from a process that does not depend on the Gateway it is replacing, and it restores configuration—not every possible side effect of a change. If the revert itself fails, it says so loudly instead of pretending.",
+      close: "The best rollback is the one that does not need you awake."
+    },
+    tags: ["Reliability", "Rollback", "Operations"],
+    reviewed: "Dec 2026",
+    guide: {
+      mode: "inline",
+      label: "Operator note",
+      title: "Always dry-run first.",
+      steps: [
+        "Run with the dry-run flag to validate the config and print the plan without applying or restarting.",
+        "Launch the real run from a local terminal or detached job, not a session that depends on the Gateway.",
+        "Check the on-disk status record afterward, especially if no notification arrived."
+      ]
+    },
+    links: [
+      { label: "View source", href: "https://github.com/clawSean/gateway-watchdog", primary: true }
+    ]
   }
 ];

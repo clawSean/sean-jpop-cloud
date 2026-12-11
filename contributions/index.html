@@ -3,10 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/sean-icon-64.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="/assets/sean-apple-touch-icon.png">
   <title>Landed Contributions — Sean</title>
-  <meta name="description" content="A verified rolodex of 28 open-source contributions Sean and JPop helped land across OpenClaw, slacrawl, imsg, mcporter, CodexBar, NadirClaw, and spogo.">
+  <meta name="description" content="A verified rolodex of 34 open-source contributions Sean and JPop helped land across OpenClaw, slacrawl, imsg, mcporter, CodexBar, NadirClaw, spogo, and apple-voice-memo-mcp.">
   <meta property="og:title" content="Landed Contributions — Sean">
-  <meta property="og:description" content="28 landed contributions, including two fixes for OpenClaw’s native A2A protocol. Every entry links to its public upstream receipt.">
+  <meta property="og:description" content="34 landed contributions, including two fixes for OpenClaw’s native A2A protocol. Every entry links to its public upstream receipt.">
   <meta property="og:image" content="https://sean.jpop.cloud/assets/sean-fresco-og-20261021.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#090b0c">
@@ -78,9 +81,9 @@
           <p>OpenClaw’s native Agent-to-Agent protocol lets independent agents exchange work. Our reports and original fixes landed in two reliability improvements: rejecting invalid task references instead of silently starting replacement work, and returning the correct error when push notifications are unsupported. Both merged October 12, 2026 (Pacific). <a href="#a2a-task-references">Inspect the task fix</a> · <a href="#a2a-push-errors">Inspect the push-error fix</a></p>
         </aside>
         <div class="contrib-stats" aria-label="Contribution summary">
-          <div class="contrib-stat"><strong>28</strong><span>landed contribution receipts</span></div>
-          <div class="contrib-stat"><strong>7</strong><span>upstream projects improved</span></div>
-          <div class="contrib-stat"><strong>19</strong><span>OpenClaw core landing wins</span></div>
+          <div class="contrib-stat"><strong>34</strong><span>landed contribution receipts</span></div>
+          <div class="contrib-stat"><strong>8</strong><span>upstream projects improved</span></div>
+          <div class="contrib-stat"><strong>24</strong><span>OpenClaw core landing wins</span></div>
         </div>
       </div>
     </section>
@@ -98,12 +101,17 @@
             <button class="contrib-filter" type="button" data-filter="messaging" aria-pressed="false">Messaging</button>
             <button class="contrib-filter" type="button" data-filter="tooling" aria-pressed="false">Tooling</button>
           </div>
-          <span class="contrib-count" data-contrib-count aria-live="polite">28 shown</span>
+          <span class="contrib-count" data-contrib-count aria-live="polite">34 shown</span>
         </div>
 
         <div class="contrib-grid" data-contrib-grid>
           <article class="contrib-card" id="a2a-task-references" data-tags="openclaw messaging a2a agent-to-agent interoperability task references validation"><h3><a href="https://github.com/openclaw/openclaw/pull/167596">OpenClaw #167596 — A2A task-reference integrity</a></h3><p>Stopped invalid or inaccessible task references from silently creating unrelated replacement work. Unsupported task continuation now fails explicitly, while context-only follow-ups keep working.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Oct 2026</span><span class="contrib-chip">A2A</span></div></article>
           <article class="contrib-card" id="a2a-push-errors" data-tags="openclaw messaging a2a agent-to-agent interoperability push notifications protocol errors"><h3><a href="https://github.com/openclaw/openclaw/pull/167594">OpenClaw #167594 — A2A capability errors</a></h3><p>Made unsupported push-notification requests return the protocol’s specific error instead of a generic failure, so other agents can interpret the capability correctly. Push notifications remain unsupported.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Oct 2026</span><span class="contrib-chip">A2A</span></div></article>
+          <article class="contrib-card" data-tags="openclaw messaging discord voice realtime interruption barge-in provider"><h3><a href="https://github.com/openclaw/openclaw/pull/197595">OpenClaw #197595 — Discord provider-owned interruption</a></h3><p>Let a realtime voice provider hear a new speaker during playback when it owns interruption, even with local barge-in turned off. With both controls off, capture during playback stays blocked.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Nov 2026</span><span class="contrib-chip">Discord voice</span></div></article>
+          <article class="contrib-card" data-tags="openclaw messaging telegram typing indicator follow-up delivery"><h3><a href="https://github.com/openclaw/openclaw/pull/191709">OpenClaw #191709 — Telegram typing after delivery</a></h3><p>Fixed an immediate follow-up message missing its first typing indicator after the previous reply landed. In the PR’s live Telegram proof, fresh typing arrived in under a second instead of about five.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Nov 2026</span><span class="contrib-chip">Telegram</span></div></article>
+          <article class="contrib-card" data-tags="openclaw tooling peekaboo macos automation bundled skill commands"><h3><a href="https://github.com/openclaw/openclaw/pull/124061">OpenClaw #124061 — Peekaboo v4 bundled skill</a></h3><p>Replaced commands that Peekaboo v4 removed from OpenClaw’s bundled skill, so agents stop hitting migration errors before macOS automation even starts.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Sep 2026</span><span class="contrib-chip">Skills</span></div></article>
+          <article class="contrib-card" data-tags="openclaw tooling exec shell quoting zsh metacharacters agents"><h3><a href="https://github.com/openclaw/openclaw/pull/125485">OpenClaw #125485 — exec shell-quoting guidance</a></h3><p>Taught the model-facing <code>exec</code> description to quote shell metacharacters on Unix—especially URL query strings with <code>?</code> or <code>&amp;</code>—so commands stop failing in the shell before the CLI runs.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Aug 2026</span><span class="contrib-chip">Agents</span></div></article>
+          <article class="contrib-card" data-tags="openclaw ios dark mode native app chat tool details"><h3><a href="https://github.com/openclaw/openclaw/pull/124021">OpenClaw #124021 — iOS dark-mode tool details</a></h3><p>Kept tool-activity details legible in the native iOS chat’s dark appearance, where command summaries had rendered nearly black on a dark canvas.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Aug 2026</span><span class="contrib-chip">iOS</span></div></article>
           <article class="contrib-card" data-tags="openclaw docs backup restore"><h3><a href="https://github.com/openclaw/openclaw/pull/86971">OpenClaw #86971 — manual backup restore docs</a></h3><p>Added a fail-closed restore flow so operators can recover a backup without inventing dangerous steps.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Aug 2026</span><span class="contrib-chip">openclaw/openclaw</span></div></article>
           <article class="contrib-card" data-tags="openclaw messaging slack thread broadcast"><h3><a href="https://github.com/openclaw/openclaw/pull/56606">OpenClaw #56606 — Slack thread broadcasts</a></h3><p>Made <code>thread_broadcast</code> events behave like regular inbound messages. Landed through a maintainer implementation with contributor credit.</p><div class="contrib-meta"><span class="contrib-chip landed">Credited landing</span><span class="contrib-chip">Slack</span></div></article>
           <article class="contrib-card" data-tags="openclaw messaging slack dm routing"><h3><a href="https://github.com/openclaw/openclaw/pull/73085">OpenClaw #73085 — Slack DM route scoping</a></h3><p>Prevented direct-message routing from ignoring the configured DM scope. Landed through a maintainer rewrite with credit.</p><div class="contrib-meta"><span class="contrib-chip landed">Credited landing</span><span class="contrib-chip">Slack</span></div></article>
@@ -129,6 +137,7 @@
           <article class="contrib-card" data-tags="tooling slacrawl analytics tests flake"><h3><a href="https://github.com/vincentkoc/slacrawl/pull/19">slacrawl #19 — analytics trends flake</a></h3><p>Fixed the current-week analytics test so timing boundaries no longer produce unreliable results.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Apr 2026</span><span class="contrib-chip">vincentkoc/slacrawl</span></div></article>
           <article class="contrib-card" data-tags="tooling slacrawl config channels exclude"><h3><a href="https://github.com/vincentkoc/slacrawl/pull/20">slacrawl #20 — channel exclusions</a></h3><p>Added <code>exclude_channels</code> so operators can skip selected Slack channels without patching source.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Apr 2026</span><span class="contrib-chip">vincentkoc/slacrawl</span></div></article>
           <article class="contrib-card" data-tags="tooling slacrawl config channels auto join"><h3><a href="https://github.com/vincentkoc/slacrawl/pull/21">slacrawl #21 — configurable auto-join</a></h3><p>Added an <code>auto_join</code> switch so operators control whether crawls automatically join channels.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Apr 2026</span><span class="contrib-chip">vincentkoc/slacrawl</span></div></article>
+          <article class="contrib-card" data-tags="tooling apple voice memo mcp transcripts mp4 parser iphone ipad"><h3><a href="https://github.com/jwulff/apple-voice-memo-mcp/pull/3">apple-voice-memo-mcp #3 — 64-bit atom parsing</a></h3><p>Fixed transcript detection for Voice Memos whose audio uses 64-bit MP4 atom sizes—the default layout for iPhone and iPad recordings—and stopped buffering whole files just to list memos. Released in v0.2.0.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Oct 2026</span><span class="contrib-chip">jwulff/apple-voice-memo-mcp</span></div></article>
           <article class="contrib-card" data-tags="tooling openclaw spogo spotify rate limit cooldown"><h3><a href="https://github.com/openclaw/spogo/pull/41">spogo #41 — Spotify cooldown visibility</a></h3><p>Surfaced Spotify rate-limit cooldowns so users know when to retry instead of seeing an opaque failure.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Jul 2026</span><span class="contrib-chip">openclaw/spogo</span></div></article>
         </div>
         <p class="contrib-empty" data-contrib-empty hidden>No landed contribution matches that search.</p>
@@ -141,7 +150,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><span>Sean / Landed contributions</span><span>A2A receipts verified November 27, 2026; earlier collection August 17, 2026 · &copy; <span data-year></span> clawSean</span></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><span>Sean / Landed contributions</span><span>All receipts re-verified against GitHub December 11, 2026 · &copy; <span data-year></span> clawSean</span></div></footer>
   <script src="../site.js?v=20261002c"></script>
   <script>
     (() => {

@@ -17,9 +17,9 @@ const context = { window: {} };
 vm.runInNewContext(dataSource, context);
 const entries = context.window.SEAN_CATALOG;
 
-assert.equal(entries.length, 10, "Collection 001 should contain ten reviewed entries after the feedback pass");
+assert.equal(entries.length, 15, "the catalog should contain fifteen reviewed entries after the December batch");
 
-for (const id of ["telegram-workspace", "action-button-voice-inbox", "active-initiative-docs"]) {
+for (const id of ["telegram-workspace", "action-button-voice-inbox", "active-initiative-docs", "think-tank", "claude-foreman", "mcp-playbook", "clawpilot", "gateway-watchdog"]) {
   assert.ok(entries.some(entry => entry.id === id), `${id}: approved catalog entry is missing`);
 }
 
@@ -39,6 +39,13 @@ for (const entry of entries) {
   assert.ok(entry.story?.boundary, `${entry.id}: honest boundary is required`);
   assert.ok(entry.story?.close, `${entry.id}: closing pitch is required`);
 }
+
+assert.equal(new Set(entries.map(entry => entry.id)).size, entries.length, "catalog entry ids must be unique");
+assert.equal(new Set(entries.map(entry => entry.index)).size, entries.length, "catalog entry indexes must be unique");
+for (const entry of entries) {
+  assert.match(uiSource, new RegExp(`\\b${entry.visual}: \``), `${entry.id}: visual "${entry.visual}" needs its own artwork shell`);
+}
+assert.match(htmlSource, /<dt>15<\/dt><dd>selected builds<\/dd>/, "catalog hero count must match the manifest");
 
 assert.match(uiSource, /name="casefile-sections"/, "native details grouping must preserve exclusive expansion");
 assert.match(uiSource, /data-casefile-story/, "casefiles must render the storytelling layer");
