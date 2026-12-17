@@ -109,6 +109,15 @@ a {
   display: none;
 }
 
+/* The menu is a <details> so phones get a native toggle. On wide screens the
+   links have to show whether or not it is open; site.js also opens it there
+   for browsers without ::details-content. */
+@media (min-width: 821px) {
+  .nav-menu::details-content {
+    content-visibility: visible;
+  }
+}
+
 .nav-find {
   display: none;
 }

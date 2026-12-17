@@ -452,6 +452,12 @@ html {
   line-height: 1.7;
 }
 
+.directory-note a {
+  color: var(--catalog-teal);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .featured-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.8fr);

@@ -199,6 +199,102 @@ try {
     }
   }
 
+  // ---- Navigation on every inner page
+  for (const path of ["/work/", "/setup/", "/contributions/", "/ops/", "/sms/"]) {
+    await viewport(1440, 1000);
+    await go(path);
+    const wideNav = await evaluate(`[...document.querySelectorAll('.nav-links a')].filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top >= 0 && r.bottom <= 80; }).map((a) => a.textContent.trim())`);
+    report.push({ route: `${path} nav`, width: 1440, links: wideNav });
+    assert.deepEqual(wideNav, ["Home", "Catalog", "Setup", "SMS", "Contributions", "Ops"], `${path}: the menu must be visible on a wide screen`);
+    await viewport(390, 844);
+    await go(path);
+    const phoneNav = await evaluate(`(async () => {
+      const visible = () => [...document.querySelectorAll('.nav-links a')].filter((a) => { const r = a.getBoundingClientRect(); return r.width > 0 && r.height > 0; }).length;
+      const closed = visible();
+      document.querySelector('.nav-menu > summary').click();
+      await new Promise((r) => setTimeout(r, 80));
+      return { closed, opened: visible() };
+    })()`);
+    assert.equal(phoneNav.closed, 0, `${path}: the phone menu starts closed`);
+    assert.equal(phoneNav.opened, 6, `${path}: the phone menu opens with every link`);
+  }
+
+  // ---- Setup
+  for (const width of [320, 390, 768, 1440]) {
+    await viewport(width, width < 700 ? 844 : 1000);
+    await go("/setup/");
+    const s = await evaluate(`(() => {
+      const entries = [...document.querySelectorAll('[data-entry]')];
+      const total = Number(document.querySelector('[data-setup-count]').dataset.total);
+      const first = entries[0].getBoundingClientRect();
+      const clipped = entries.filter((e) => { const sum = e.querySelector('summary'); return sum.scrollWidth > sum.clientWidth + 1; }).length;
+      return { entries: entries.length, total, firstBottom: Math.round(first.bottom), viewport: innerHeight, clipped,
+        tools: getComputedStyle(document.querySelector('.setup-tools')).display, areas: document.querySelectorAll('[data-area]').length,
+        navCurrent: !!document.querySelector('.nav-links a[href="/setup/"][aria-current="page"]'), docH: document.documentElement.scrollHeight };
+    })()`);
+    const over = await overflow();
+    report.push({ route: "/setup/", width, overflow: over, ...s });
+    assert.equal(s.entries, s.total, `setup @${width}: every entry in the data is on the page`);
+    assert.ok(s.entries >= 40, `setup @${width}: breadth`);
+    assert.equal(s.areas, 6, `setup @${width}: six areas`);
+    assert.equal(over, 0, `setup @${width}: horizontal overflow`);
+    assert.equal(s.clipped, 0, `setup @${width}: a summary row is clipped`);
+    assert.notEqual(s.tools, "none", `setup @${width}: search tools appear when scripts run`);
+    assert.ok(s.navCurrent, `setup @${width}: navigation marks Setup as current`);
+    if (width === 390 || width === 1440) await shot(`setup-top-${width}.png`);
+    if (width === 390) assert.ok(s.firstBottom <= s.viewport, `setup @390: the first entry must be fully visible on the first screen (bottom ${s.firstBottom} of ${s.viewport})`);
+  }
+
+  await viewport(390, 844);
+  await go("/setup/");
+  const setupBehaviour = await evaluate(`(async () => {
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    const search = document.querySelector('[data-setup-search]');
+    const vis = () => [...document.querySelectorAll('[data-entry]')].filter((e) => !e.hidden).map((e) => e.id);
+    const q = async (v) => { search.value = v; search.dispatchEvent(new Event('input', { bubbles: true })); await wait(60); return vis(); };
+    const out = {};
+    out.voice = await q('voice'); out.ignore = await q('/ignore'); out.multi = await q('claude week');
+    out.none = await q('zzzz-nothing'); out.emptyShown = !document.querySelector('[data-setup-empty]').hidden; out.url = location.search;
+    await q('');
+    const toggle = document.querySelector('[data-setup-installable]');
+    toggle.click(); await wait(60);
+    out.installable = vis().length; out.installableExpected = document.querySelectorAll('[data-entry][data-installable="true"]').length;
+    out.count = document.querySelector('[data-setup-count]').textContent;
+    location.hash = '#ignore'; await wait(250);
+    const target = document.getElementById('ignore'); const rect = target.getBoundingClientRect();
+    out.reveal = { open: target.open, hidden: target.hidden, top: Math.round(rect.top), filterCleared: !toggle.checked };
+    out.promptLength = target.querySelector('[data-prompt]').textContent.length;
+    out.buttons = target.querySelectorAll('[data-copy-prompt], [data-copy-link]').length;
+    out.entryOverflow = target.scrollWidth - target.clientWidth;
+    return out;
+  })()`);
+  report.push({ route: "/setup/ behaviour", ...setupBehaviour });
+  assert.ok(setupBehaviour.voice.includes("clawpilot") && setupBehaviour.voice.includes("ursula"), "setup: searching voice finds ClawPilot and /ursula");
+  assert.deepEqual(setupBehaviour.ignore, ["ignore"], "setup: searching /ignore finds exactly that command");
+  assert.ok(setupBehaviour.multi.includes("anthrometer"), "setup: multi-word search matches across fields");
+  assert.equal(setupBehaviour.none.length, 0); assert.ok(setupBehaviour.emptyShown, "setup: empty state");
+  assert.match(setupBehaviour.url, /q=zzzz-nothing/, "setup: search state is shareable in the URL");
+  assert.equal(setupBehaviour.installable, setupBehaviour.installableExpected, "setup: installable filter");
+  assert.ok(setupBehaviour.reveal.open && !setupBehaviour.reveal.hidden && setupBehaviour.reveal.filterCleared, "setup: a linked entry is revealed even when a filter hid it");
+  assert.ok(setupBehaviour.reveal.top >= 60 && setupBehaviour.reveal.top <= 200, `setup: a linked entry lands below the fixed header (top ${setupBehaviour.reveal.top})`);
+  assert.ok(setupBehaviour.promptLength >= 60 && setupBehaviour.buttons === 2, "setup: every entry offers a prompt and copy controls");
+  assert.ok(setupBehaviour.entryOverflow <= 1, "setup: an open entry fits its column");
+  await shot("setup-open-ignore-390.png");
+
+  for (const width of [390, 1440]) {
+    await viewport(width, width < 700 ? 844 : 1000);
+    await go("/setup/#clawloop");
+    const deep = await evaluate(`(() => { const e = document.getElementById('clawloop'); const r = e.getBoundingClientRect(); return { open: e.open, top: Math.round(r.top), links: [...e.querySelectorAll('.take-actions a')].map((a) => a.getAttribute('href')) }; })()`);
+    report.push({ route: "/setup/#clawloop", width, ...deep, overflow: await overflow() });
+    assert.ok(deep.open && deep.top >= 60 && deep.top <= 200, `setup @${width}: deep link opens its entry in view`);
+    await shot(`setup-open-clawloop-${width}.png`);
+  }
+
+  await viewport(1440, 1000);
+  await go("/setup/#aid");
+  const handoff = await evaluate(`[...document.querySelectorAll('#aid .take-actions a')].map((a) => a.getAttribute('href'))`);
+  assert.ok(handoff.includes("/work/#active-initiative-docs") && handoff.includes("https://github.com/clawSean/active-initiative-docs"), "setup: Catalog builds link to their full story and source");
+
   // ---- Contributions
   for (const width of [320, 390, 1440]) {
     await viewport(width, width < 700 ? 844 : 1000);
@@ -241,6 +337,14 @@ try {
   await go("/");
   const home = await evaluate(`({ has35: document.body.textContent.includes('See 35 landed contributions'), hasOld: document.body.textContent.includes('34 landed') })`);
   report.push({ route: "/", ...home, overflow: await overflow() });
+  const routes = await evaluate(`document.querySelectorAll('.route-grid a').length`);
+  assert.equal(routes, 5, "homepage offers five routes including The Setup");
+  await viewport(390, 844);
+  await go("/");
+  assert.equal(await overflow(), 0, "homepage @390: horizontal overflow");
+  await evaluate(`document.querySelector('.route-grid').scrollIntoView({ behavior: 'instant', block: 'center' })`);
+  await settle();
+  await shot("home-routes-390.png");
   assert.ok(home.has35 && !home.hasOld, "homepage count synchronized");
 
   report.push({ exceptions, consoleErrors, badResponses });

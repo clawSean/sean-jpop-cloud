@@ -6,8 +6,14 @@ document.querySelectorAll("[data-site-menu]").forEach((menu) => {
   const links = menu.querySelector(".nav-links");
   if (!summary || !links) return;
 
+  // Wide screens show the links inline, so the menu stays open there.
+  const wide = window.matchMedia("(min-width: 821px)");
+  const syncToViewport = () => { menu.open = wide.matches; };
+  syncToViewport();
+  wide.addEventListener("change", syncToViewport);
+
   const closeMenu = (restoreFocus = false) => {
-    if (!menu.open) return;
+    if (wide.matches || !menu.open) return;
     menu.open = false;
     if (restoreFocus) summary.focus();
   };

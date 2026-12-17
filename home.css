@@ -164,7 +164,7 @@ html { scroll-behavior:smooth; }
 .jpop-band>div:last-child { align-self:end; }
 .jpop-band p:not(.instrument-label) { max-width:590px; margin:0 0 28px; font-size:1.05rem; line-height:1.7; }
 .routes { max-width:var(--section-max); margin:auto; padding:var(--seam) var(--gutter); }
-.route-grid { display:grid; grid-template-columns:repeat(4,1fr); margin-top:46px; border-top:1px solid var(--line); border-left:1px solid var(--line); }
+.route-grid { display:grid; grid-template-columns:repeat(5,1fr); margin-top:46px; border-top:1px solid var(--line); border-left:1px solid var(--line); }
 .route-grid a { position:relative; display:flex; flex-direction:column; min-height:240px; padding:24px; border-right:1px solid var(--line); border-bottom:1px solid var(--line); text-decoration:none; }
 .route-grid span { color:var(--red); font:.65rem var(--mono); }
 .route-grid strong { margin-top:54px; font:400 2.4rem var(--serif); }
@@ -211,6 +211,7 @@ html { scroll-behavior:smooth; }
   .autonomy,.jpop-band { grid-template-columns:1fr; gap:36px; }
   .autonomy { gap:24px; }
   .route-grid { grid-template-columns:1fr 1fr; }
+  .route-grid a:last-child:nth-child(odd) { grid-column:1 / -1; }
   .route-grid a { min-height:190px; }
   .route-grid strong { margin-top:30px; }
 }
