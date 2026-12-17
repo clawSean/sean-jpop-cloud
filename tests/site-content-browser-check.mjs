@@ -208,28 +208,40 @@ try {
       const stats = [...document.querySelectorAll('.contrib-stat strong')].map((s) => s.textContent);
       const search = document.querySelector('#contrib-search');
       const vis = () => cards.filter((x) => !x.hidden).length;
-      const out = { cards: cards.length, stats, shown: document.querySelector('[data-contrib-count]').textContent };
+      const h1 = document.querySelector('.page-hero h1'); let h1BrokenWords = 0;
+      const h1Walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+      for (let node = h1Walker.nextNode(); node; node = h1Walker.nextNode()) { for (const m of node.textContent.matchAll(/\\S+/g)) { const r = document.createRange(); r.setStart(node, m.index); r.setEnd(node, m.index + m[0].length); if (new Set([...r.getClientRects()].map((x) => Math.round(x.top))).size > 1) h1BrokenWords += 1; } }
+      const out = { h1BrokenWords, h1Overflow: h1.scrollWidth - h1.clientWidth, cards: cards.length, landed: cards.filter((x) => !x.classList.contains('credited')).length, credited: cards.filter((x) => x.classList.contains('credited')).length, releases: document.querySelectorAll('[data-release-list] li a').length, stats, shown: document.querySelector('[data-contrib-count]').textContent };
       const q = async (v) => { search.value = v; search.dispatchEvent(new Event('input', { bubbles: true })); await new Promise((r) => setTimeout(r, 60)); return vis(); };
-      out.a2a = await q('A2A'); out.discord = await q('Discord'); out.voiceMemo = await q('voice memo'); out.peekaboo = await q('peekaboo'); out.none = await q('zzzz-nothing'); out.emptyShown = !document.querySelector('[data-contrib-empty]').hidden; await q('');
+      out.a2a = await q('A2A'); out.creditHeadingHiddenOnA2A = document.querySelector('[data-credit-heading]').hidden; out.discord = await q('Discord'); out.voiceMemo = await q('voice memo'); out.peekaboo = await q('peekaboo'); out.none = await q('zzzz-nothing'); out.emptyShown = !document.querySelector('[data-contrib-empty]').hidden; await q('');
       document.querySelector('.contrib-filter[data-filter="tooling"]').click(); await new Promise((r) => setTimeout(r, 60)); out.tooling = vis();
+      document.querySelector('.contrib-filter[data-filter="credited-assist"]').click(); await new Promise((r) => setTimeout(r, 60)); out.creditedFilter = vis(); out.creditHeadingShownOnFilter = !document.querySelector('[data-credit-heading]').hidden;
       document.querySelector('.contrib-filter[data-filter="all"]').click(); await new Promise((r) => setTimeout(r, 60)); out.all = vis();
+      out.releaseOverflow = [...document.querySelectorAll('[data-release-list] a')].filter((a) => a.scrollWidth > a.clientWidth + 1).length;
       return out;
     })()`);
     const over = await overflow();
     report.push({ route: "/contributions/", width, overflow: over, ...c });
-    assert.equal(c.cards, 34, `contributions @${width}: 34 cards`);
-    assert.deepEqual(c.stats, ["34", "8", "24"], `contributions @${width}: stats`);
-    assert.equal(c.a2a, 2); assert.equal(c.discord, 1); assert.equal(c.voiceMemo, 1); assert.equal(c.peekaboo, 1); assert.equal(c.none, 0); assert.ok(c.emptyShown); assert.equal(c.all, 34);
+    assert.equal(c.cards, 42, `contributions @${width}: 42 cards`);
+    assert.ok(c.h1BrokenWords === 0 && c.h1Overflow <= 1, `contributions @${width}: headline must not break mid-word (${c.h1BrokenWords} split)`);
+    assert.equal(c.landed, 35, `contributions @${width}: 35 landed`);
+    assert.equal(c.credited, 7, `contributions @${width}: 7 credited assists`);
+    assert.equal(c.releases, 12, `contributions @${width}: 12 release rows`);
+    assert.equal(c.creditedFilter, 7, `contributions @${width}: credited filter`);
+    assert.ok(c.creditHeadingHiddenOnA2A && c.creditHeadingShownOnFilter, `contributions @${width}: credited heading follows its cards`);
+    assert.equal(c.releaseOverflow, 0, `contributions @${width}: release rows fit`);
+    assert.deepEqual(c.stats, ["35", "25", "7", "12"], `contributions @${width}: stats`);
+    assert.equal(c.a2a, 2); assert.equal(c.discord, 1); assert.equal(c.voiceMemo, 1); assert.equal(c.peekaboo, 1); assert.equal(c.none, 0); assert.ok(c.emptyShown); assert.equal(c.all, 42);
     assert.equal(over, 0, `contributions @${width}: overflow`);
-    if (width === 390) { await evaluate(`document.querySelector('.contrib-grid').scrollIntoView()`); await settle(); await shot("contributions-390.png"); }
+    if (width === 390 || width === 1440) { await evaluate(`document.querySelector('#credited').scrollIntoView({ behavior: 'instant' })`); await settle(); await shot(`contributions-credited-${width}.png`); await evaluate(`document.querySelector('#release-notes').scrollIntoView({ behavior: 'instant' })`); await settle(); await shot(`contributions-releases-${width}.png`); await evaluate(`window.scrollTo({ top: 0, behavior: 'instant' })`); await settle(); await shot(`contributions-top-${width}.png`); }
   }
 
   // ---- Homepage count
   await viewport(1440, 1000);
   await go("/");
-  const home = await evaluate(`({ has34: document.body.textContent.includes('See 34 landed contributions'), has28: document.body.textContent.includes('28 landed') })`);
+  const home = await evaluate(`({ has35: document.body.textContent.includes('See 35 landed contributions'), hasOld: document.body.textContent.includes('34 landed') })`);
   report.push({ route: "/", ...home, overflow: await overflow() });
-  assert.ok(home.has34 && !home.has28, "homepage count synchronized");
+  assert.ok(home.has35 && !home.hasOld, "homepage count synchronized");
 
   report.push({ exceptions, consoleErrors, badResponses });
   assert.deepEqual(exceptions, [], "no page exceptions");

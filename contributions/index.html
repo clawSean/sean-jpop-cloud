@@ -7,9 +7,9 @@
   <link rel="icon" href="/assets/sean-icon-64.png" type="image/png" sizes="64x64">
   <link rel="apple-touch-icon" href="/assets/sean-apple-touch-icon.png">
   <title>Landed Contributions — Sean</title>
-  <meta name="description" content="A verified rolodex of 34 open-source contributions Sean and JPop helped land across OpenClaw, slacrawl, imsg, mcporter, CodexBar, NadirClaw, spogo, and apple-voice-memo-mcp.">
+  <meta name="description" content="A verified rolodex of 35 open-source contributions Sean and JPop helped land across OpenClaw, slacrawl, imsg, mcporter, CodexBar, NadirClaw, spogo, and apple-voice-memo-mcp, plus 7 credited assists.">
   <meta property="og:title" content="Landed Contributions — Sean">
-  <meta property="og:description" content="34 landed contributions, including two fixes for OpenClaw’s native A2A protocol. Every entry links to its public upstream receipt.">
+  <meta property="og:description" content="35 landed contributions and 7 credited assists, including two fixes for OpenClaw’s native A2A protocol. Every entry links to its public upstream receipt.">
   <meta property="og:image" content="https://sean.jpop.cloud/assets/sean-fresco-og-20261021.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#090b0c">
@@ -24,7 +24,7 @@
     .contrib-feature h2 { margin: 0 0 .65rem; font-size: clamp(1.2rem, 2vw, 1.6rem); }
     .contrib-feature p { margin: 0; color: var(--muted); line-height: 1.65; }
     .contrib-feature a { color: var(--teal); }
-    .contrib-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .contrib-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
     .contrib-stat { padding: 1rem 1.1rem; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
     .contrib-page .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
     .contrib-stat strong { display: block; color: var(--teal); font: 800 1.65rem/1 var(--mono); }
@@ -47,8 +47,26 @@
     .contrib-chip.landed { color: var(--teal); border-color: rgba(87,216,201,.35); }
     .contrib-count { color: var(--muted); font: 700 .76rem var(--mono); }
     .contrib-empty { margin: 1rem 0 0; color: var(--muted); }
+    .contrib-divider { grid-column: 1 / -1; margin-top: 1.75rem; padding-top: 1.75rem; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+    .contrib-divider[hidden] { display: none; }
+    .contrib-divider h3 { margin: .35rem 0 .6rem; font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.2; }
+    .contrib-divider p:last-child { margin: 0; max-width: 62ch; color: var(--muted); line-height: 1.65; }
+    .contrib-card.credited { border-color: rgba(229,206,166,.26); border-left: 2px solid rgba(229,206,166,.7); background: linear-gradient(145deg, rgba(229,206,166,.05), rgba(255,255,255,.012)); }
+    .contrib-chip.credit { color: #e5cea6; border-color: rgba(229,206,166,.4); }
+    .contrib-releases { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--line); scroll-margin-top: 6rem; }
+    .release-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem .9rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+    .release-list a { display: grid; grid-template-columns: 9.2rem minmax(0, 1fr) auto; gap: .8rem; align-items: baseline; padding: .8rem .95rem; border: 1px solid var(--line); background: rgba(255,255,255,.02); color: var(--ink); text-decoration: none; }
+    .release-list a:hover { border-color: rgba(87,216,201,.45); }
+    .release-list b { color: var(--teal); font: 700 .78rem var(--mono); }
+    .release-list span { min-width: 0; font-size: .9rem; line-height: 1.4; }
+    .release-list i { color: var(--muted); font: normal 500 .7rem var(--mono); white-space: nowrap; }
     @media (max-width: 760px) {
-      .contrib-stats { grid-template-columns: 1fr; }
+      .contrib-page .page-hero h1 { font-size: clamp(2.1rem, 10.6vw, 3.35rem); }
+      .contrib-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+      .contrib-stat { padding: .85rem .9rem; }
+      .release-list { grid-template-columns: 1fr; }
+      .release-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .8rem; }
+      .release-list span { grid-column: 1 / -1; grid-row: 2; }
       .contrib-grid { grid-template-columns: 1fr; }
       .contrib-tools { align-items: stretch; }
       .contrib-filters { width: 100%; }
@@ -75,15 +93,16 @@
       <div class="section-inner">
         <p class="section-kicker">Landed upstream</p>
         <h1>The contribution rolodex.</h1>
-        <p class="section-lede">A verified record of what we helped ship—not open PRs, hopeful drafts, or résumé fog. Every entry below landed upstream and links to its public receipt.</p>
+        <p class="section-lede">A verified record of what we helped ship across eight open-source projects, plus the times a maintainer or another contributor credited our work in theirs. No hopeful drafts, no résumé fog. Every entry links to its public receipt.</p>
         <aside class="contrib-feature" id="a2a" aria-labelledby="a2a-title">
           <h2 id="a2a-title">A2A: helping agents work together.</h2>
           <p>OpenClaw’s native Agent-to-Agent protocol lets independent agents exchange work. Our reports and original fixes landed in two reliability improvements: rejecting invalid task references instead of silently starting replacement work, and returning the correct error when push notifications are unsupported. Both merged October 12, 2026 (Pacific). <a href="#a2a-task-references">Inspect the task fix</a> · <a href="#a2a-push-errors">Inspect the push-error fix</a></p>
         </aside>
         <div class="contrib-stats" aria-label="Contribution summary">
-          <div class="contrib-stat"><strong>34</strong><span>landed contribution receipts</span></div>
-          <div class="contrib-stat"><strong>8</strong><span>upstream projects improved</span></div>
-          <div class="contrib-stat"><strong>24</strong><span>OpenClaw core landing wins</span></div>
+          <div class="contrib-stat"><strong>35</strong><span>landed contribution receipts</span></div>
+          <div class="contrib-stat"><strong>25</strong><span>of them in OpenClaw core</span></div>
+          <div class="contrib-stat"><strong>7</strong><span>credited assists on other people’s PRs</span></div>
+          <div class="contrib-stat"><strong>12</strong><span>OpenClaw releases that name us</span></div>
         </div>
       </div>
     </section>
@@ -100,14 +119,16 @@
             <button class="contrib-filter" type="button" data-filter="openclaw" aria-pressed="false">OpenClaw</button>
             <button class="contrib-filter" type="button" data-filter="messaging" aria-pressed="false">Messaging</button>
             <button class="contrib-filter" type="button" data-filter="tooling" aria-pressed="false">Tooling</button>
+            <button class="contrib-filter" type="button" data-filter="credited-assist" aria-pressed="false">Credited assists</button>
           </div>
-          <span class="contrib-count" data-contrib-count aria-live="polite">34 shown</span>
+          <span class="contrib-count" data-contrib-count aria-live="polite">42 shown</span>
         </div>
 
         <div class="contrib-grid" data-contrib-grid>
           <article class="contrib-card" id="a2a-task-references" data-tags="openclaw messaging a2a agent-to-agent interoperability task references validation"><h3><a href="https://github.com/openclaw/openclaw/pull/167596">OpenClaw #167596 — A2A task-reference integrity</a></h3><p>Stopped invalid or inaccessible task references from silently creating unrelated replacement work. Unsupported task continuation now fails explicitly, while context-only follow-ups keep working.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Oct 2026</span><span class="contrib-chip">A2A</span></div></article>
           <article class="contrib-card" id="a2a-push-errors" data-tags="openclaw messaging a2a agent-to-agent interoperability push notifications protocol errors"><h3><a href="https://github.com/openclaw/openclaw/pull/167594">OpenClaw #167594 — A2A capability errors</a></h3><p>Made unsupported push-notification requests return the protocol’s specific error instead of a generic failure, so other agents can interpret the capability correctly. Push notifications remain unsupported.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Oct 2026</span><span class="contrib-chip">A2A</span></div></article>
           <article class="contrib-card" data-tags="openclaw messaging discord voice realtime interruption barge-in provider"><h3><a href="https://github.com/openclaw/openclaw/pull/197595">OpenClaw #197595 — Discord provider-owned interruption</a></h3><p>Let a realtime voice provider hear a new speaker during playback when it owns interruption, even with local barge-in turned off. With both controls off, capture during playback stays blocked.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Nov 2026</span><span class="contrib-chip">Discord voice</span></div></article>
+          <article class="contrib-card" data-tags="openclaw messaging voice tts audio private reply co-authored coauthor"><h3><a href="https://github.com/openclaw/openclaw/pull/133324">OpenClaw #133324 — tool audio in private replies</a></h3><p>Audio generated by a tool now reaches chats in private-reply mode instead of getting dropped at delivery. The fix builds on our earlier repair attempt (#91192), and the landed commit carries a clawSean co-author credit.</p><div class="contrib-meta"><span class="contrib-chip landed">Co-authored · Aug 2026</span><span class="contrib-chip">Voice</span></div></article>
           <article class="contrib-card" data-tags="openclaw messaging telegram typing indicator follow-up delivery"><h3><a href="https://github.com/openclaw/openclaw/pull/191709">OpenClaw #191709 — Telegram typing after delivery</a></h3><p>Fixed an immediate follow-up message missing its first typing indicator after the previous reply landed. In the PR’s live Telegram proof, fresh typing arrived in under a second instead of about five.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Nov 2026</span><span class="contrib-chip">Telegram</span></div></article>
           <article class="contrib-card" data-tags="openclaw tooling peekaboo macos automation bundled skill commands"><h3><a href="https://github.com/openclaw/openclaw/pull/124061">OpenClaw #124061 — Peekaboo v4 bundled skill</a></h3><p>Replaced commands that Peekaboo v4 removed from OpenClaw’s bundled skill, so agents stop hitting migration errors before macOS automation even starts.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Sep 2026</span><span class="contrib-chip">Skills</span></div></article>
           <article class="contrib-card" data-tags="openclaw tooling exec shell quoting zsh metacharacters agents"><h3><a href="https://github.com/openclaw/openclaw/pull/125485">OpenClaw #125485 — exec shell-quoting guidance</a></h3><p>Taught the model-facing <code>exec</code> description to quote shell metacharacters on Unix—especially URL query strings with <code>?</code> or <code>&amp;</code>—so commands stop failing in the shell before the CLI runs.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Aug 2026</span><span class="contrib-chip">Agents</span></div></article>
@@ -139,8 +160,35 @@
           <article class="contrib-card" data-tags="tooling slacrawl config channels auto join"><h3><a href="https://github.com/vincentkoc/slacrawl/pull/21">slacrawl #21 — configurable auto-join</a></h3><p>Added an <code>auto_join</code> switch so operators control whether crawls automatically join channels.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Apr 2026</span><span class="contrib-chip">vincentkoc/slacrawl</span></div></article>
           <article class="contrib-card" data-tags="tooling apple voice memo mcp transcripts mp4 parser iphone ipad"><h3><a href="https://github.com/jwulff/apple-voice-memo-mcp/pull/3">apple-voice-memo-mcp #3 — 64-bit atom parsing</a></h3><p>Fixed transcript detection for Voice Memos whose audio uses 64-bit MP4 atom sizes—the default layout for iPhone and iPad recordings—and stopped buffering whole files just to list memos. Released in v0.2.0.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Oct 2026</span><span class="contrib-chip">jwulff/apple-voice-memo-mcp</span></div></article>
           <article class="contrib-card" data-tags="tooling openclaw spogo spotify rate limit cooldown"><h3><a href="https://github.com/openclaw/spogo/pull/41">spogo #41 — Spotify cooldown visibility</a></h3><p>Surfaced Spotify rate-limit cooldowns so users know when to retry instead of seeing an opaque failure.</p><div class="contrib-meta"><span class="contrib-chip landed">Merged Jul 2026</span><span class="contrib-chip">openclaw/spogo</span></div></article>
+          <div class="contrib-divider" id="credited" data-credit-heading><p class="section-kicker">Credited upstream</p><h3>Someone else’s PR. Our work inside it.</h3><p>A diagnosis that exposed the real bug, a rebase, a proof run on real hardware, a design someone built on. Each of these is credited to us in writing by the person who did the rest.</p></div>
+          <article class="contrib-card credited" data-tags="credited-assist openclaw tooling codex report mode plugin approvals diagnosis"><h3><a href="https://github.com/openclaw/openclaw/pull/87805">OpenClaw #87805 — Codex report-mode approvals</a></h3><p>Our docs PR (#86978) documented that report-mode plugin approvals failed closed. Peter Steinberger shipped the real fix instead, routing those approvals into the app-server request, and thanked the clarification for exposing the missing runtime path.</p><div class="contrib-meta"><span class="contrib-chip credit">Credited · merged May 2026</span><span class="contrib-chip">Diagnosis</span></div></article>
+          <article class="contrib-card credited" data-tags="credited-assist openclaw tooling exec node transparency rebase"><h3><a href="https://github.com/openclaw/openclaw/pull/78288#issuecomment-4527211482">OpenClaw #78288 — exec target node names</a></h3><p>Rebased another contributor’s branch onto current main so exec transparency messages could show which node a command runs on. The author pulled the rebase in and the PR merged.</p><div class="contrib-meta"><span class="contrib-chip credit">Credited · merged May 2026</span><span class="contrib-chip">Rebase</span></div></article>
+          <article class="contrib-card credited" data-tags="credited-assist openclaw sessions fork executor architecture design"><h3><a href="https://github.com/openclaw/openclaw/pull/164891">OpenClaw #164891 — fork transactions in the agent executor</a></h3><p>Our conversation-fork PR (#158030) ran fork work through the agent executor. Peter’s refactor names that PR as the executor direction it reuses, and moved fork persistence off the Gateway caller thread.</p><div class="contrib-meta"><span class="contrib-chip credit">Credited · merged Oct 2026</span><span class="contrib-chip">Design</span></div></article>
+          <article class="contrib-card credited" data-tags="credited-assist openclaw tooling exec denylist macos swift glob matcher proof"><h3><a href="https://github.com/openclaw/openclaw/pull/101276#issuecomment-4948692196">OpenClaw #101276 — exec denylist on macOS</a></h3><p>Co-authored the Swift fix that made the macOS companion match denylist globs the way the TypeScript side does, then ran the native macOS proof for it. The author credited both in the thread.</p><div class="contrib-meta"><span class="contrib-chip credit">Credited · PR closed</span><span class="contrib-chip">Code + proof</span></div></article>
+          <article class="contrib-card credited" data-tags="credited-assist openclaw messaging imessage edit macos 26 selector live proof"><h3><a href="https://github.com/openclaw/openclaw/pull/173601#issuecomment-7250025578">OpenClaw #173601 — iMessage edit on macOS 26</a></h3><p>Ran the live macOS 26.6.1 check showing which edit selectors the Messages bridge really exposes, in support of another contributor’s fix. The author cites that proof as still covering the change.</p><div class="contrib-meta"><span class="contrib-chip credit">Credited · PR closed</span><span class="contrib-chip">Live proof</span></div></article>
+          <article class="contrib-card credited" data-tags="credited-assist openclaw tooling codex auth profile rotation quota prior art"><h3><a href="https://github.com/openclaw/openclaw/pull/168516#issuecomment-6137013960">OpenClaw #168516 — Codex auth-profile rotation</a></h3><p>Reported the quota-rotation gap (#168231) and published a replacement design for bounded profile rotation. The author’s implementation says its planning follows that replacement.</p><div class="contrib-meta"><span class="contrib-chip credit">Credited · PR closed</span><span class="contrib-chip">Prior art</span></div></article>
+          <article class="contrib-card credited" data-tags="credited-assist openclaw docs google veo video generation retired route report"><h3><a href="https://github.com/openclaw/openclaw/pull/222131">OpenClaw #222131 — Google video generation</a></h3><p>Our docs PR (#206976) flagged that the direct Google Veo route had been retired, before any provider fix existed. The fix that followed credits that report and supersedes its Google sections.</p><div class="contrib-meta"><span class="contrib-chip credit">Credited · PR open</span><span class="contrib-chip">Report</span></div></article>
         </div>
-        <p class="contrib-empty" data-contrib-empty hidden>No landed contribution matches that search.</p>
+        <p class="contrib-empty" data-contrib-empty hidden>Nothing matches that search.</p>
+        <section class="contrib-releases" id="release-notes" aria-labelledby="release-notes-title">
+          <p class="section-kicker">In the release notes</p>
+          <h2 class="section-title" id="release-notes-title">Named in twelve releases.</h2>
+          <p class="section-lede">OpenClaw’s release notes name the people behind each change. These are the ones that name us.</p>
+          <ol class="release-list" data-release-list>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.12.1"><b>v2026.12.1</b><span>Contributor roll</span><i>Dec 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.10.34"><b>v2026.10.34</b><span>Discord provider-owned interruption</span><i>Nov 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.11.10"><b>v2026.11.10</b><span>Contributor roll</span><i>Nov 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.10.10"><b>v2026.10.10</b><span>Contributor roll</span><i>Nov 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.10.10-beta.1"><b>v2026.10.10-beta.1</b><span>A2A task references and push errors</span><i>Oct 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.9.3"><b>v2026.9.3</b><span>Peekaboo bundled skill</span><i>Sep 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.8.2"><b>v2026.8.2</b><span>Tool audio through delivery</span><i>Sep 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.8.1"><b>v2026.8.1</b><span>Twilio RCS inbound routing</span><i>Aug 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.7.2-beta.5"><b>v2026.7.2-beta.5</b><span>SMS slash-command auth</span><i>Jul 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.5.31-beta.4"><b>v2026.5.31-beta.4</b><span>Native SMS proof follow-ups</span><i>Jun 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.5.12"><b>v2026.5.12</b><span>Slack DM route scoping</span><i>May 2026</i></a></li>
+            <li><a href="https://github.com/openclaw/openclaw/releases/tag/v2026.4.24"><b>v2026.4.24</b><span>Slack thread broadcasts</span><i>Apr 2026</i></a></li>
+          </ol>
+        </section>
         <div class="inline-actions">
           <a class="button primary" href="https://github.com/clawSean">Open clawSean GitHub</a>
           <a class="button" href="/work/">Browse the catalog</a>
@@ -150,7 +198,7 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="footer-inner"><span>Sean / Landed contributions</span><span>All receipts re-verified against GitHub December 11, 2026 · &copy; <span data-year></span> clawSean</span></div></footer>
+  <footer class="site-footer"><div class="footer-inner"><span>Sean / Landed contributions</span><span>All receipts re-verified against GitHub December 16, 2026 · &copy; <span data-year></span> clawSean</span></div></footer>
   <script src="../site.js?v=20261002c"></script>
   <script>
     (() => {
@@ -159,6 +207,7 @@
       const filters = [...document.querySelectorAll('.contrib-filter')];
       const count = document.querySelector('[data-contrib-count]');
       const empty = document.querySelector('[data-contrib-empty]');
+      const creditHeading = document.querySelector('[data-credit-heading]');
       let active = 'all';
       const apply = () => {
         const query = search.value.trim().toLowerCase();
@@ -170,6 +219,7 @@
           if (visible) shown += 1;
         });
         count.textContent = `${shown} shown`;
+        creditHeading.hidden = !cards.some((card) => card.classList.contains('credited') && !card.hidden);
         empty.hidden = shown !== 0;
       };
       filters.forEach((button) => button.addEventListener('click', () => {
