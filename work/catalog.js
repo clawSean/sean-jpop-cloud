@@ -203,12 +203,12 @@
 
     return `
       <section class="casefile-pitch">
-        <span>The pitch</span>
+        <span>${escapeHtml(story.labels?.[0] || "The idea")}</span>
         <h3>${escapeHtml(story.promise)}</h3>
       </section>
       <div class="casefile-friction">
-        <article><span>The friction</span><p>${escapeHtml(story.problem)}</p></article>
-        <article><span>The shift</span><p>${escapeHtml(story.shift)}</p></article>
+        <article><span>${escapeHtml(story.labels?.[1] || "The problem")}</span><p>${escapeHtml(story.problem)}</p></article>
+        <article><span>${escapeHtml(story.labels?.[2] || "The approach")}</span><p>${escapeHtml(story.shift)}</p></article>
       </div>
       <section class="casefile-scenario">
         <div class="scenario-heading">
@@ -227,8 +227,8 @@
       </section>
       <section class="casefile-deep-dive">
         <div class="deep-dive-heading">
-          <span>Expand the case</span>
-          <p>The orientation lives here. GitHub owns the implementation.</p>
+          <span>A closer look</span>
+          <p>Open a section, or follow the links to the project.</p>
         </div>
         <div class="casefile-accordions">
           <details name="casefile-sections">
@@ -238,18 +238,18 @@
             </div>
           </details>
           <details name="casefile-sections">
-            <summary><span>02</span><b>Why believe it</b><i aria-hidden="true"></i></summary>
+            <summary><span>02</span><b>What you can check</b><i aria-hidden="true"></i></summary>
             <div class="accordion-body proof-grid">
               ${proof.map(item => `<article><strong>${escapeHtml(item.value)}</strong><span>${escapeHtml(item.label)}</span><p>${escapeHtml(item.detail)}</p></article>`).join("")}
             </div>
           </details>
           <details name="casefile-sections">
-            <summary><span>03</span><b>Where it could take you</b><i aria-hidden="true"></i></summary>
+            <summary><span>03</span><b>Try it on your setup</b><i aria-hidden="true"></i></summary>
             <div class="accordion-body possibility-body">
               <ul>${possibilities.map(item => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
               <div class="fit-boundary">
                 <article><span>Best for</span><p>${escapeHtml(story.audience)}</p></article>
-                <article><span>Honest boundary</span><p>${escapeHtml(story.boundary)}</p></article>
+                <article><span>Start here</span><p>${escapeHtml(story.boundary)}</p></article>
               </div>
             </div>
           </details>
@@ -290,7 +290,7 @@
     if (entry.guide?.mode === "inline") {
       guide.innerHTML = `<span>${escapeHtml(entry.guide.label)}</span><h3>${escapeHtml(entry.guide.title)}</h3><ol>${entry.guide.steps.map(step => `<li>${escapeHtml(step)}</li>`).join("")}</ol>`;
     } else if (entry.guide?.mode === "page") {
-      guide.innerHTML = `<span>${escapeHtml(entry.guide.label)}</span><h3>The casefile explains why. The guide gets you there.</h3><p>The dedicated page owns the dependencies, decisions, sharp edges, and contribution trail.</p><a href="${escapeHtml(entry.guide.href)}">Open the guide <i aria-hidden="true">→</i></a>`;
+      guide.innerHTML = `<span>${escapeHtml(entry.guide.label)}</span><h3>Follow the setup guide.</h3><p>Work through the connection steps and test a real exchange.</p><a href="${escapeHtml(entry.guide.href)}">Open the guide <i aria-hidden="true">→</i></a>`;
     } else {
       guide.innerHTML = "";
     }
@@ -382,6 +382,12 @@
     });
   }
 
-  const hashEntry = location.hash.slice(1);
-  if (entries.some(entry => entry.id === hashEntry)) openEntry(hashEntry, false);
+  const syncHash = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    if (entries.some(entry => entry.id === id)) openEntry(id, false);
+    else if (dialog.open) closeEntry();
+  };
+  window.addEventListener("hashchange", syncHash);
+  syncHash();
 })();
